@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Eye, EyeOff, Loader2, Lock, Phone, X } from 'lucide-react';
+import { BellRing, Eye, EyeOff, KeyRound, Loader2, Lock, Phone, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../locales';
 import { getPortalRoot } from '../utils/portalRoot';
@@ -26,7 +26,11 @@ const L = {
     pin: '4 xonali PIN o‘ylab toping',
     pinConfirm: 'PIN’ni takrorlang',
     pinLogin: 'PIN kod',
-    pinNote: 'Keyingi safar shu raqam va PIN bilan kirasiz. PIN’ni hech kimga aytmang.',
+    pinNote: 'PIN’ni hech kimga aytmang — u faqat sizga tegishli.',
+    noteTitle: 'Muhim eslatma',
+    phoneNote: 'Iltimos, o‘z telefon raqamingizni kiriting — biz siz bilan bog‘lana olishimiz uchun.',
+    pinRemTitle: 'Eslatma',
+    pinRemNote: 'Ushbu kodni eslab qolishingiz shart — keyingi safar shu kod orqali kirasiz.',
     register: 'Ro‘yxatdan o‘tish',
     login: 'Kirish',
     pinMismatch: 'PIN kodlar mos kelmadi.',
@@ -53,7 +57,11 @@ const L = {
     pin: 'Придумайте 4-значный PIN',
     pinConfirm: 'Повторите PIN',
     pinLogin: 'PIN-код',
-    pinNote: 'В следующий раз входите по этому номеру и PIN. Никому не сообщайте PIN.',
+    pinNote: 'Никому не сообщайте PIN — он только для вас.',
+    noteTitle: 'Важное напоминание',
+    phoneNote: 'Пожалуйста, укажите свой номер телефона, чтобы мы могли с вами связаться.',
+    pinRemTitle: 'Напоминание',
+    pinRemNote: 'Обязательно запомните этот код — в следующий раз вы будете входить по нему.',
     register: 'Зарегистрироваться',
     login: 'Войти',
     pinMismatch: 'PIN-коды не совпадают.',
@@ -80,7 +88,11 @@ const L = {
     pin: 'Choose a 4-digit PIN',
     pinConfirm: 'Repeat the PIN',
     pinLogin: 'PIN code',
-    pinNote: 'Next time sign in with this number and PIN. Never share your PIN.',
+    pinNote: 'Never share your PIN — it is for you only.',
+    noteTitle: 'Important',
+    phoneNote: 'Please enter your own phone number so we can get in touch with you.',
+    pinRemTitle: 'Reminder',
+    pinRemNote: 'Be sure to remember this code — you will use it to sign in next time.',
     register: 'Create account',
     login: 'Sign in',
     pinMismatch: 'PINs do not match.',
@@ -151,6 +163,28 @@ const PinField: React.FC<{
           })}
         </div>
       </div>
+    </div>
+  );
+};
+
+/** Soft highlighted callout shown under a field ("Muhim eslatma" / "Eslatma"). */
+const NoteCard: React.FC<{
+  tone: 'amber' | 'rose';
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+}> = ({ tone, icon, title, text }) => {
+  const t =
+    tone === 'amber'
+      ? { box: 'from-amber-50 to-orange-50/70 border-amber-200/80', badge: 'bg-amber-400/90 text-white', title: 'text-amber-900', text: 'text-amber-900/80' }
+      : { box: 'from-rose-50 to-pink-50/70 border-rose-200/80', badge: 'bg-rose-500/90 text-white', title: 'text-rose-900', text: 'text-rose-900/80' };
+  return (
+    <div role="note" className={`mt-2 flex items-start gap-2.5 rounded-2xl border bg-gradient-to-br px-3 py-2.5 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset] apple-fade ${t.box}`}>
+      <span className={`mt-0.5 w-7 h-7 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${t.badge}`}>{icon}</span>
+      <p className="text-[12px] leading-relaxed">
+        <span className={`block font-bold text-[12.5px] ${t.title}`}>{title}</span>
+        <span className={t.text}>{text}</span>
+      </p>
     </div>
   );
 };
@@ -359,6 +393,9 @@ export const AppleAccessModal: React.FC<AppleAccessModalProps> = ({ open, onClos
                     required
                   />
                 </div>
+                {mode === 'register' && (
+                  <NoteCard tone="amber" icon={<BellRing className="w-3.5 h-3.5" />} title={l.noteTitle} text={l.phoneNote} />
+                )}
               </label>
 
               {mode === 'register' && (
@@ -386,6 +423,9 @@ export const AppleAccessModal: React.FC<AppleAccessModalProps> = ({ open, onClos
                 visible={showPin}
                 autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
               />
+              {mode === 'register' && (
+                <NoteCard tone="rose" icon={<KeyRound className="w-3.5 h-3.5" />} title={l.pinRemTitle} text={l.pinRemNote} />
+              )}
               {mode === 'register' && (
                 <PinField id="apple-pin2" label={l.pinConfirm} value={pin2} onChange={setPin2} visible={showPin} autoComplete="new-password" />
               )}
