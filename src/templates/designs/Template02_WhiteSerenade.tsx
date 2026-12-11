@@ -5,6 +5,7 @@ import { SharedPoem } from '../components/SharedPoem';
 import { SharedLocation } from '../components/SharedLocation';
 import { SharedSchedule } from '../components/SharedSchedule';
 import { SharedGallery } from '../components/SharedGallery';
+import { SharedCoverPhoto } from '../components/SharedCoverPhoto';
 import { SharedRSVP } from '../components/SharedRSVP';
 import { SharedWishes } from '../components/SharedWishes';
 import { TemplateFitTitle } from '../components/TemplateFitTitle';
@@ -61,11 +62,15 @@ export const Template02_WhiteSerenade: React.FC<TemplateRenderProps> = (props) =
           </div>
 
           {/* Cover Image in Soft Rounded Floral Frame */}
-          {invitation.coverImage && (
-            <div className="relative rounded-3xl overflow-hidden shadow-md border-4 border-white aspect-[4/3] max-w-sm mx-auto">
-              <img src={invitation.coverImage} alt={invitation.hostNames} className="w-full h-full object-cover" />
-            </div>
-          )}
+          <SharedCoverPhoto
+            src={invitation.coverImage}
+            alt={invitation.hostNames}
+            className="relative rounded-3xl overflow-hidden shadow-md border-4 border-white aspect-[4/3] max-w-sm mx-auto"
+            partner1Name={invitation.partner1Name}
+            partner2Name={invitation.partner2Name}
+            hostNames={invitation.hostNames}
+            primaryColor={primary}
+          />
 
           {/* Quote */}
           {invitation.invitationQuote && (
@@ -118,14 +123,12 @@ export const Template02_WhiteSerenade: React.FC<TemplateRenderProps> = (props) =
         )}
 
         {/* 4. GALLERY */}
-        {invitation.galleryImages && invitation.galleryImages.length > 0 && (
-          <SharedGallery
-            images={invitation.galleryImages}
+        <SharedGallery
+            images={invitation.galleryImages || []}
             title={invitation.galleryTitle}
             language={language}
             primaryColor={primary}
           />
-        )}
 
         {/* 5. LOCATION */}
         <SharedLocation

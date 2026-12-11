@@ -2071,3 +2071,80 @@ html.taklifim-modal-open .taklifim-bottom-nav {
   0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
   50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
 }
+
+/* ── Gallery placeholder (no photos uploaded yet) ───────────────────────── */
+.gph-glow { animation: gphSpin 18s linear infinite; }
+.gph-petal { opacity: 0; animation: gphRise 8s ease-in infinite; }
+.gph-sparkle { opacity: 0; animation: gphTwinkle 2.8s ease-in-out infinite; }
+.gph-card { transform-origin: 50% 100%; }
+.gph-card-l { animation: gphFanL 6s ease-in-out infinite; }
+.gph-card-r { animation: gphFanR 6s ease-in-out infinite; }
+.gph-card-c { animation: gphFloat 6s ease-in-out infinite; }
+.gph-shine {
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent);
+  animation: gphShine 4.5s ease-in-out infinite;
+}
+.gph-ring { stroke-dasharray: 140; stroke-dashoffset: 140; animation: gphDraw 6s ease-in-out infinite; }
+.gph-ring-2 { animation-delay: 0.35s; }
+.gph-gem { transform-origin: 46px 17px; animation: gphGem 6s ease-in-out infinite; }
+.gph-caption { animation: gphFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes gphSpin { to { transform: rotate(360deg); } }
+@keyframes gphRise {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.8); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-340px) rotate(40deg) scale(1.1); }
+}
+@keyframes gphTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+}
+@keyframes gphFanL { 0%, 100% { transform: rotate(-9deg) translateX(-10%); } 50% { transform: rotate(-13deg) translateX(-16%); } }
+@keyframes gphFanR { 0%, 100% { transform: rotate(9deg) translateX(10%); } 50% { transform: rotate(13deg) translateX(16%); } }
+@keyframes gphFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+@keyframes gphShine { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(400%); } }
+@keyframes gphDraw {
+  0% { stroke-dashoffset: 140; }
+  25%, 88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -140; }
+}
+@keyframes gphGem {
+  0%, 20% { opacity: 0; transform: scale(0.3); }
+  32%, 85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+@keyframes gphFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gph-glow, .gph-petal, .gph-sparkle, .gph-card-l, .gph-card-r, .gph-card-c, .gph-shine, .gph-gem, .gph-caption { animation: none; }
+  .gph-ring { animation: none; stroke-dashoffset: 0; }
+  .gph-card-l { transform: rotate(-9deg) translateX(-10%); }
+  .gph-card-r { transform: rotate(9deg) translateX(10%); }
+  .gph-sparkle { opacity: 0.6; }
+}
+
+/* ── Cover placeholder: animated monogram medallion ─────────────────────── */
+.gcv-root { position: relative; overflow: hidden; }
+.gcv-rays { animation: gphSpin 40s linear infinite; }
+.gcv-spin { animation: gphSpin 26s linear infinite; }
+.gcv-orbit { animation: gphSpin 14s linear infinite reverse; }
+.gcv-medallion { animation: gcvIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.gcv-draw { stroke-dasharray: 520; stroke-dashoffset: 520; animation: gcvDraw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards; }
+.gcv-draw-2 { animation-delay: 0.9s; }
+.gcv-core { animation: gcvBreathe 5s ease-in-out infinite; }
+.gcv-letter { display: inline-block; animation: gcvLetter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both; }
+.gcv-letter-2 { animation-delay: 0.85s; }
+.gcv-beat { animation: gcvBeat 1.6s ease-in-out infinite; }
+.gcv-shine::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+  animation: gcvShine 5s ease-in-out 1.5s infinite;
+}
+@keyframes gcvIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes gcvDraw { to { stroke-dashoffset: 0; } }
+@keyframes gcvBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes gcvLetter { from { opacity: 0; transform: translateY(10px) scale(0.7); } to { opacity: 1; transform: none; } }
+@keyframes gcvBeat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.25); } 40% { transform: scale(0.95); } }
+@keyframes gcvShine { 0%, 50% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .gcv-rays, .gcv-spin, .gcv-orbit, .gcv-medallion, .gcv-core, .gcv-letter, .gcv-beat, .gcv-shine::after { animation: none; }
+  .gcv-draw { animation: none; stroke-dashoffset: 0; }
+}
