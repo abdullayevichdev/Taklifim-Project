@@ -4,6 +4,7 @@ import { ArrowRight, Heart } from 'lucide-react';
 import { CoverVideo } from './CoverVideo';
 import { AnimatedEnvelopeCover } from './cover/AnimatedEnvelopeCover';
 import { getCoverTheme } from './cover/coverThemes';
+import { CoverBackdrop } from './cover/CoverBackdrop';
 
 export interface InvitationShellProps {
   /** Controlled opened state. When omitted, InvitationShell manages open state internally. */
@@ -50,7 +51,7 @@ export interface InvitationShellProps {
   coverTemplate?: string;
   /** Background fallback behind poster */
   fallbackBgColor?: string;
-  /** Backdrop behind desktop portrait stage in fullscreen mode */
+  /** @deprecated The desktop backdrop is now the animated CoverBackdrop; kept for callers. */
   backdropImage?: string;
   /** Extra classes on root wrapper */
   className?: string;
@@ -194,14 +195,10 @@ export const InvitationShell: React.FC<InvitationShellProps> = ({
             }`}
             style={{ backgroundColor: fallbackBgColor }}
           >
-            {/* Ambient backdrop on desktop screens outside the portrait stage */}
-            {backdropImage && (
-              <div
-                aria-hidden="true"
-                className="hidden sm:block fixed inset-0 pointer-events-none -z-10 bg-cover bg-center opacity-25 scale-105"
-                style={{ backgroundImage: `url(${backdropImage})` }}
-              />
-            )}
+            {/* Animated wedding backdrop on desktop screens outside the portrait stage */}
+            <div className="hidden sm:block">
+              <CoverBackdrop theme={coverTheme} fallbackColor={fallbackBgColor} />
+            </div>
 
             {coverTopOverlay && (
               <div className="fixed sm:absolute top-3 left-3 right-3 z-40 flex items-center justify-between pointer-events-none">
