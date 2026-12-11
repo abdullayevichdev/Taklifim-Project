@@ -2148,3 +2148,40 @@ html.taklifim-modal-open .taklifim-bottom-nav {
   .gcv-rays, .gcv-spin, .gcv-orbit, .gcv-medallion, .gcv-core, .gcv-letter, .gcv-beat, .gcv-shine::after { animation: none; }
   .gcv-draw { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ── Entry screen backdrop: falling petals, rising hearts & rings, sparkles ── */
+.cbd-orb { animation: cbdOrb 28s ease-in-out infinite alternate; will-change: transform; }
+.cbd-rays { animation: gphSpin 120s linear infinite; }
+.cbd-twinkle { opacity: 0; animation: cbdTwinkle 3s ease-in-out infinite; }
+.cbd-fall { transform: translateY(-10vh); animation: cbdFall 16s linear infinite; will-change: transform; }
+.cbd-rise { opacity: 0; transform: translateY(10vh); animation: cbdRise 18s ease-in infinite; will-change: transform; }
+.cbd-ring { filter: drop-shadow(0 0 6px rgba(255, 220, 150, 0.35)); }
+@keyframes cbdOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, -40px) scale(1.12); }
+  100% { transform: translate(-40px, 50px) scale(0.95); }
+}
+@keyframes cbdTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1) rotate(90deg); }
+}
+@keyframes cbdFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  25% { transform: translate3d(var(--cbd-drift, 40px), 22vh, 0) rotate(calc(var(--cbd-spin, 200deg) * 0.25)); }
+  50% { transform: translate3d(0, 50vh, 0) rotate(calc(var(--cbd-spin, 200deg) * 0.5)); }
+  75% { transform: translate3d(calc(var(--cbd-drift, 40px) * -1), 78vh, 0) rotate(calc(var(--cbd-spin, 200deg) * 0.75)); }
+  100% { transform: translate3d(0, 110vh, 0) rotate(var(--cbd-spin, 200deg)); }
+}
+@keyframes cbdRise {
+  0% { opacity: 0; transform: translate3d(0, 10vh, 0) scale(0.7); }
+  12% { opacity: 0.9; }
+  50% { transform: translate3d(var(--cbd-drift, 40px), -50vh, 0) scale(1); }
+  85% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate3d(0, -110vh, 0) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbd-orb, .cbd-rays, .cbd-fall, .cbd-rise, .cbd-twinkle { animation: none; }
+  .cbd-fall { transform: translateY(30vh); opacity: 0.6; }
+  .cbd-rise { opacity: 0.5; transform: translateY(-40vh); }
+  .cbd-twinkle { opacity: 0.6; }
+}
