@@ -5,6 +5,7 @@ import { SharedPoem } from '../components/SharedPoem';
 import { SharedLocation } from '../components/SharedLocation';
 import { SharedSchedule } from '../components/SharedSchedule';
 import { SharedGallery } from '../components/SharedGallery';
+import { SharedCoverPhoto } from '../components/SharedCoverPhoto';
 import { SharedRSVP } from '../components/SharedRSVP';
 import { SharedWishes } from '../components/SharedWishes';
 import { TemplateFitTitle } from '../components/TemplateFitTitle';
@@ -35,11 +36,15 @@ export const Template11_PearlMinimal: React.FC<TemplateRenderProps> = (props) =>
             <div className="w-8 h-px bg-slate-300 mx-auto" />
           </div>
 
-          {invitation.coverImage && (
-            <div className="relative rounded-xl overflow-hidden shadow-sm aspect-[4/3] max-w-sm mx-auto border border-slate-100">
-              <img src={invitation.coverImage} alt={invitation.hostNames} className="w-full h-full object-cover" />
-            </div>
-          )}
+          <SharedCoverPhoto
+            src={invitation.coverImage}
+            alt={invitation.hostNames}
+            className="relative rounded-xl overflow-hidden shadow-sm aspect-[4/3] max-w-sm mx-auto border border-slate-100"
+            partner1Name={invitation.partner1Name}
+            partner2Name={invitation.partner2Name}
+            hostNames={invitation.hostNames}
+            primaryColor={primary}
+          />
 
           {invitation.invitationQuote && (
             <p className="font-medium italic text-xs sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
@@ -66,7 +71,7 @@ export const Template11_PearlMinimal: React.FC<TemplateRenderProps> = (props) =>
           </div>
         )}
         {invitation.schedule && invitation.schedule.length > 0 && <SharedSchedule schedule={invitation.schedule} language={language} primaryColor={primary} />}
-        {invitation.galleryImages && invitation.galleryImages.length > 0 && <SharedGallery images={invitation.galleryImages} title={invitation.galleryTitle} language={language} primaryColor={primary} />}
+        <SharedGallery images={invitation.galleryImages || []} title={invitation.galleryTitle} language={language} primaryColor={primary} />
         <SharedLocation venueName={invitation.venueName} venueAddress={invitation.venueAddress} venueLocationType={invitation.venueLocationType} celebrationAudience={invitation.celebrationAudience} eventDate={invitation.eventDate} startTime={invitation.startTime} endTime={invitation.endTime} hostNames={invitation.hostNames} eventType={invitation.eventType} mapUrl={invitation.mapUrl} language={language} primaryColor={primary} interactiveMap={interactiveMap} />
         {invitation.rsvpEnabled && <SharedRSVP language={language} primaryColor={primary} deadline={invitation.rsvpDeadline} askMealPreference={invitation.askMealPreference} onRSVPSubmit={onRSVPSubmit} />}
         <SharedWishes wishes={wishesList} language={language} primaryColor={primary} onWishSubmit={onWishSubmit} />

@@ -5,6 +5,7 @@ import { SharedPoem } from '../components/SharedPoem';
 import { SharedLocation } from '../components/SharedLocation';
 import { SharedSchedule } from '../components/SharedSchedule';
 import { SharedGallery } from '../components/SharedGallery';
+import { SharedCoverPhoto } from '../components/SharedCoverPhoto';
 import { SharedRSVP } from '../components/SharedRSVP';
 import { SharedWishes } from '../components/SharedWishes';
 import { TemplateFitTitle } from '../components/TemplateFitTitle';
@@ -43,11 +44,15 @@ export const Template18_RoyalRuby: React.FC<TemplateRenderProps> = (props) => {
             </div>
           </div>
 
-          {invitation.coverImage && (
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 aspect-[4/3] max-w-sm mx-auto">
-              <img src={invitation.coverImage} alt={invitation.hostNames} className="w-full h-full object-cover" />
-            </div>
-          )}
+          <SharedCoverPhoto
+            src={invitation.coverImage}
+            alt={invitation.hostNames}
+            className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-amber-400/40 aspect-[4/3] max-w-sm mx-auto"
+            partner1Name={invitation.partner1Name}
+            partner2Name={invitation.partner2Name}
+            hostNames={invitation.hostNames}
+            primaryColor="#D4AF37" isDarkTheme
+          />
 
           {invitation.invitationQuote && (
             <p className="font-serif italic text-xs sm:text-sm text-amber-100 max-w-md mx-auto leading-relaxed">
@@ -77,7 +82,7 @@ export const Template18_RoyalRuby: React.FC<TemplateRenderProps> = (props) => {
           </div>
         )}
         {invitation.schedule && invitation.schedule.length > 0 && <SharedSchedule schedule={invitation.schedule} language={language} primaryColor="#D4AF37" isDarkTheme={true} />}
-        {invitation.galleryImages && invitation.galleryImages.length > 0 && <SharedGallery images={invitation.galleryImages} title={invitation.galleryTitle} language={language} primaryColor="#D4AF37" isDarkTheme={true} />}
+        <SharedGallery images={invitation.galleryImages || []} title={invitation.galleryTitle} language={language} primaryColor="#D4AF37" isDarkTheme={true} />
         <SharedLocation venueName={invitation.venueName} venueAddress={invitation.venueAddress} venueLocationType={invitation.venueLocationType} celebrationAudience={invitation.celebrationAudience} eventDate={invitation.eventDate} startTime={invitation.startTime} endTime={invitation.endTime} hostNames={invitation.hostNames} eventType={invitation.eventType} mapUrl={invitation.mapUrl} language={language} primaryColor="#D4AF37" isDarkTheme={true} interactiveMap={interactiveMap} />
         {invitation.rsvpEnabled && <SharedRSVP language={language} primaryColor="#D4AF37" isDarkTheme={true} deadline={invitation.rsvpDeadline} askMealPreference={invitation.askMealPreference} onRSVPSubmit={onRSVPSubmit} />}
         <SharedWishes wishes={wishesList} language={language} primaryColor="#D4AF37" isDarkTheme={true} onWishSubmit={onWishSubmit} />
