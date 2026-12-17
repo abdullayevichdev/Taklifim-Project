@@ -94,6 +94,16 @@
       ".write": false
     },
 
+    "pushSubscriptions": {
+      ".read": false,
+      ".write": false
+    },
+
+    "pushEvents": {
+      ".read": false,
+      ".write": false
+    },
+
     "guests": {
       ".indexOn": ["invitationSlug", "invitationOwnerId"],
       ".read": "(auth != null && query.orderByChild === 'invitationOwnerId' && query.equalTo === auth.uid) || (query.orderByChild === 'invitationSlug' && query.equalTo != null && root.child('slugs').child(query.equalTo).exists() && (root.child('invitations').child(root.child('slugs').child(query.equalTo).val()).child('status').val() === 'paid' || root.child('invitations').child(root.child('slugs').child(query.equalTo).val()).child('status').val() === 'published'))",

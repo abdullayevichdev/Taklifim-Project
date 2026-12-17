@@ -44,6 +44,7 @@ import {
   orderByChild,
   equalTo,
 } from 'firebase/database';
+import { notifyRsvpSaved } from '../pwa/pwa';
 
 async function ensureFirebaseAuthReady(): Promise<string | null> {
   if (!isFirebaseConfigured() || !auth) return null;
@@ -57,7 +58,7 @@ async function ensureFirebaseAuthReady(): Promise<string | null> {
   return auth.currentUser?.uid || null;
 }
 
-async function getAuthHeaders(): Promise<Record<string, string>> {
+export async function getAuthHeaders(): Promise<Record<string, string>> {
   await ensureFirebaseAuthReady();
   const currentUser = auth?.currentUser;
   if (!currentUser) return {};
@@ -1120,9 +1121,12 @@ export const api = {
 
     // Sync to Realtime Database
     if (isFirebaseConfigured() && rtdb) {
-      rtdbSet(rtdbRef(rtdb, `guests/${newGuest.id}`), sanitized).catch((err) => {
-        console.warn('RTDB submitRSVP error:', err);
-      });
+      rtdbSet(rtdbRef(rtdb, `guests/${newGuest.id}`), sanitized)
+        // Tell the invitation owner (push notification). Server re-reads the RSVP; best-effort.
+        .then(() => notifyRsvpSaved(newGuest.id))
+        .catch((err) => {
+          console.warn('RTDB submitRSVP error:', err);
+        });
     }
 
     // Sync to Firestore

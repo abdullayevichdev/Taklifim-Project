@@ -9,6 +9,7 @@ import {
   translateOrderStatus,
 } from '../locales';
 import { api } from '../services/api';
+import { PwaSettingsCard } from '../components/pwa/PwaSettingsCard';
 import { InvitationData, GuestRSVP, OrderItem, Language } from '../types';
 import {
   calculateRSVPStats,
@@ -427,6 +428,7 @@ export const CustomerDashboard: React.FC = () => {
         {/* TAB 1: OVERVIEW */}
         {activeTab === 'overview' && (
           <div className="space-y-8 animate-fadeIn">
+            <PwaSettingsCard compact />
             {loading ? (
               <>
                 <GlassStatSkeletonGrid count={4} />
@@ -1209,6 +1211,8 @@ export const CustomerDashboard: React.FC = () => {
                 </GlassButton>
               </div>
             </form>
+
+            <PwaSettingsCard />
           </GlassSurface>
         )}
 

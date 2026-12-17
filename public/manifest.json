@@ -1,0 +1,42 @@
+{
+  "id": "/",
+  "name": "TASHRIFIM — raqamli taklifnomalar",
+  "short_name": "Tashrifim",
+  "description": "To‘y, yubiley va tantanalar uchun nafis interaktiv raqamli taklifnomalar.",
+  "lang": "uz",
+  "dir": "ltr",
+  "start_url": "/dashboard?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FCEEF4",
+  "theme_color": "#FCEEF4",
+  "categories": ["lifestyle", "social", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mening taklifnomalarim",
+      "short_name": "Taklifnomalar",
+      "url": "/dashboard/invitations?source=pwa",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Mehmonlar javoblari",
+      "short_name": "Mehmonlar",
+      "url": "/dashboard/guests?source=pwa",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Yangi taklifnoma",
+      "short_name": "Yaratish",
+      "url": "/templates?source=pwa",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
