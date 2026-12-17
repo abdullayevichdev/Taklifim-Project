@@ -906,6 +906,18 @@ export async function decideOrderPayment(params: {
     rejectReason: resolvedReason ?? undefined,
   };
 
+  // Tell the customer on their phone (installed app). Best-effort: never blocks the decision.
+  if (ownerUid) {
+    try {
+      const push = await import('./push.js');
+      await push.sendPushToUser(ownerUid, (lang) =>
+        push.orderDecisionMessage(params.decision, lang, { orderId: params.orderId, reason: resolvedReason })
+      );
+    } catch (err) {
+      console.warn('[push] order decision notification failed:', (err as Error)?.message || err);
+    }
+  }
+
   return {
     alreadyDecided: false,
     order: updatedOrder,

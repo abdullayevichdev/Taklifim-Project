@@ -15,6 +15,9 @@ import { GlassBackground } from './components/glass/GlassBackground';
 import { GlassBottomNav } from './components/glass/GlassBottomNav';
 import { useCanUseLiquidGlass } from './components/glass/loader';
 import { ErrorBoundary, lazyWithRetry } from './components/ErrorBoundary';
+import { InstallAppBanner } from './components/pwa/InstallAppBanner';
+import { resyncPush, setPwaNavigateHandler, setPwaResubscribeHandler } from './pwa/pwa';
+import { getAuthHeaders } from './services/api';
 
 // Keep HomePage eager for instant landing page paint
 import { HomePage } from './pages/HomePage';
@@ -98,6 +101,33 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   }
 
   return <>{children}</>;
+};
+
+/** Connects the service worker (notification clicks, subscription renewals) to the SPA. */
+const PwaBridge: React.FC = () => {
+  const { navigate } = useRouter();
+  const { language } = useLanguage();
+  const { isLoggedIn, authReady } = useAuth();
+
+  React.useEffect(() => {
+    setPwaNavigateHandler((url) => navigate(url));
+    return () => setPwaNavigateHandler(null);
+  }, [navigate]);
+
+  React.useEffect(() => {
+    if (!authReady || !isLoggedIn) {
+      setPwaResubscribeHandler(null);
+      return;
+    }
+    const resync = () => {
+      void resyncPush(language, getAuthHeaders);
+    };
+    setPwaResubscribeHandler(resync);
+    resync();
+    return () => setPwaResubscribeHandler(null);
+  }, [authReady, isLoggedIn, language]);
+
+  return null;
 };
 
 const AppContent: React.FC = () => {
@@ -218,6 +248,8 @@ const AppContent: React.FC = () => {
 
       <ToastContainer />
       <AuthWelcomeOverlay />
+      <PwaBridge />
+      <InstallAppBanner />
     </div>
   );
 };

@@ -2,6 +2,7 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import { attemptChunkErrorReloadOnce, isChunkLoadError } from './components/ErrorBoundary';
+import { initPwa } from './pwa/pwa';
 
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', (event) => {
@@ -15,5 +16,7 @@ if (typeof window !== 'undefined') {
     }
   });
 }
+
+initPwa();
 
 createRoot(document.getElementById('root')!).render(<App />);

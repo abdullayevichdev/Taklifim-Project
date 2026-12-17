@@ -83,6 +83,16 @@ async function startServer() {
     }
   });
 
+  app.all('/api/push/:op', async (req: Request, res: Response) => {
+    try {
+      const { default: pushHandler } = await import('./api/push/[op].js');
+      (req as any).query = { ...req.query, op: req.params.op };
+      return await pushHandler(req as any, res as any);
+    } catch {
+      return res.status(500).json({ ok: false, error: 'Push xatosi' });
+    }
+  });
+
   app.all('/api/health/config', async (req: Request, res: Response) => {
     try {
       const { default: healthHandler } = await import('./api/health/config.js');
