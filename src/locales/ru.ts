@@ -58,6 +58,9 @@ export const ru: typeof uz = {
     openEnvelopeBtn: 'Открыть приглашение',
     viewFullSiteBtn: 'Открыть сайт полностью',
     sealHint: 'Нажмите на печать, чтобы открыть приглашение',
+    promoSoundOn: 'Включить звук',
+    promoSoundOff: 'Выключить звук',
+    promoPlay: 'Смотреть видео',
     rsvpCard: {
       title: 'RSVP-подтверждение',
       sync: 'Синхронизация в реальном времени',

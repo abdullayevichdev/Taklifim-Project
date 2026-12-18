@@ -5,7 +5,7 @@ import { mockTemplates } from '../data/mockTemplates';
 import { api } from '../services/api';
 import { Template } from '../types';
 import { mockFaq, mockStats } from '../data/mockFaq';
-import { LuxuryEnvelope } from '../components/LuxuryEnvelope';
+import { HeroPromoVideo } from '../components/HeroPromoVideo';
 import { TemplateCard } from '../components/TemplateCard';
 import { GlassSurface, GlassButton, GlassAccordion } from '../components/glass';
 import { useInViewReveal } from '../hooks/useInViewReveal';
@@ -237,18 +237,10 @@ export const HomePage: React.FC = () => {
                     </div>
 
                     <div className="w-full h-full relative overflow-hidden">
-                      <LuxuryEnvelope
-                        hostNames={t.hero.sampleGroomBride}
-                        eventDate={t.hero.sampleDate}
-                        venueName={t.hero.sampleVenue}
-                        buttonLabel={t.hero.openEnvelopeBtn}
-                        headerLabel={t.hero.envelopeHeader}
-                        ceremonyLabel={t.hero.sampleCeremony}
-                        scriptSubtitle={t.hero.sampleScriptSubtitle}
-                        quote={t.hero.sampleQuote}
-                        viewSiteLabel={t.hero.viewFullSiteBtn}
-                        sealHint={t.hero.sealHint}
-                        onViewFullSite={() => navigate('/i/nodir-malika-wedding')}
+                      <HeroPromoVideo
+                        soundOnLabel={t.hero.promoSoundOn}
+                        soundOffLabel={t.hero.promoSoundOff}
+                        playLabel={t.hero.promoPlay}
                       />
                     </div>
 

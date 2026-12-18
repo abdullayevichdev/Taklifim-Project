@@ -56,6 +56,9 @@ export const en: typeof uz = {
     openEnvelopeBtn: 'Open Invitation',
     viewFullSiteBtn: 'View Full Website',
     sealHint: 'Tap the wax seal to open the invitation',
+    promoSoundOn: 'Turn sound on',
+    promoSoundOff: 'Turn sound off',
+    promoPlay: 'Watch video',
     rsvpCard: {
       title: 'RSVP STATUS',
       sync: 'Real-time synchronization',
