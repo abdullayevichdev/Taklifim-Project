@@ -31,6 +31,21 @@ export const CANONICAL_TEMPLATE_CATALOG: readonly CanonicalTemplateEntry[] = [
   { id: 'tpl-18', slug: 'template-18', name: 'Royal Ruby' },
   { id: 'tpl-19', slug: 'template-19', name: 'Modern Noir' },
   { id: 'tpl-20', slug: 'template-20', name: 'Sweet Butterfly' },
+  { id: 'tpl-21', slug: 'template-21', name: 'Aurora Veil' },
+  { id: 'tpl-22', slug: 'template-22', name: 'Liquid Pearl' },
+  { id: 'tpl-23', slug: 'template-23', name: 'Golden Hour Silk' },
+  { id: 'tpl-24', slug: 'template-24', name: 'Neon Love' },
+  { id: 'tpl-25', slug: 'template-25', name: 'Sakura Breeze' },
+  { id: 'tpl-26', slug: 'template-26', name: 'Lunar Eclipse' },
+  { id: 'tpl-27', slug: 'template-27', name: 'Emerald Palace' },
+  { id: 'tpl-28', slug: 'template-28', name: 'Rose Liquid Glass' },
+  { id: 'tpl-29', slug: 'template-29', name: 'Ocean Whisper' },
+  { id: 'tpl-30', slug: 'template-30', name: 'Velvet Cinema' },
+  { id: 'tpl-31', slug: 'template-31', name: 'Lavender Mist' },
+  { id: 'tpl-32', slug: 'template-32', name: 'Crystal Prism' },
+  { id: 'tpl-33', slug: 'template-33', name: 'Firefly Garden' },
+  { id: 'tpl-34', slug: 'template-34', name: 'Marble Atelier' },
+  { id: 'tpl-35', slug: 'template-35', name: 'Candlelight Romance' },
 ] as const;
 
 const ENTRY_BY_SLUG = new Map<string, CanonicalTemplateEntry>();
@@ -69,7 +84,7 @@ export interface ResolvedTemplateResult<T> {
 
 /**
  * Normalizes any template identifier/alias (`tpl-1`, `template-01`, `tpl_3`, `aurelia`, `3`)
- * into the single canonical key `template-<N>` (`template-1`..`template-20`).
+ * into the single canonical key `template-<N>` (`template-1`..`template-35`).
  * Returns `null` if input cannot be mapped to a known template.
  */
 export function normalizeTemplateSlug(raw?: string | null): string | null {
@@ -204,7 +219,7 @@ export function resolveTemplate<T extends { id: string; slug: string; name?: str
     }
   }
 
-  // Support custom (non-1..20) templates fetched from database if exact slug/id matches
+  // Support custom (non-1..35) templates fetched from database if exact slug/id matches
   const rawSlug =
     typeof input === 'string'
       ? input.trim()

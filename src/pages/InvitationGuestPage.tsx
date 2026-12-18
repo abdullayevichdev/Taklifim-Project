@@ -12,6 +12,7 @@ import { VenueMap } from '../components/VenueMap';
 import { DEFAULT_MUSIC_TITLE, DEFAULT_MUSIC_URL } from '../data/musicLibrary';
 import { CustomDropdown } from '../components/CustomDropdown';
 import { PhoneInput } from '../components/PhoneInput';
+import { isDarkTemplateSlug } from '../templates/darkTemplates';
 import { TemplateThemeDecoration } from '../components/TemplateThemeDecoration';
 import { TemplateRenderer } from '../templates/TemplateRenderer';
 import { InvitationShell } from '../components/InvitationShell';
@@ -703,11 +704,7 @@ export const InvitationGuestPage: React.FC = () => {
   const templateDef = resolvedTemplate.template;
 
   const isDarkTheme =
-    templateDef.slug === 'template-19' ||
-    templateDef.slug === 'template-10' ||
-    templateDef.slug === 'template-18' ||
-    templateDef.slug === 'template-3' ||
-    templateDef.slug === 'template-5' ||
+    isDarkTemplateSlug(templateDef.slug) ||
     (templateDef.colorStyle.background &&
       (templateDef.colorStyle.background.startsWith('#0') ||
         templateDef.colorStyle.background.startsWith('#1') ||

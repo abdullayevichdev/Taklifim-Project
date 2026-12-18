@@ -1,0 +1,1036 @@
+/* ============================================================================
+ * TASHRIFIM Motion Collection (templates 21–35)
+ * Every animation uses transform / opacity (or a registered custom property),
+ * pauses with the 3D scene (`.tpl3d-paused *`) and stops for reduced motion.
+ * Base styles are always the final, visible state, so nothing disappears
+ * when animations are switched off.
+ * ========================================================================== */
+
+@property --mx-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.mx-scope {
+  position: relative;
+  isolation: isolate;
+}
+.mx-bd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.mx-bd * {
+  pointer-events: none;
+}
+.mx-abs {
+  position: absolute;
+}
+.mx-svg-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------- shared kit */
+.mx-glass {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px -18px rgba(0, 0, 0, 0.35);
+}
+.mx-glass-light {
+  position: relative;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 60px -22px rgba(60, 30, 60, 0.28);
+}
+@media (max-width: 640px) {
+  .mx-glass,
+  .mx-glass-light {
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+  }
+}
+
+/* moving light reflection across a card */
+.mx-sheen {
+  overflow: hidden;
+}
+.mx-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(0) skewX(-14deg);
+  animation: mx-sheen 7.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+@keyframes mx-sheen {
+  0%, 55% { transform: translateX(0) skewX(-14deg); }
+  85%, 100% { transform: translateX(420%) skewX(-14deg); }
+}
+
+/* animated conic border (rotates where @property is supported, static elsewhere) */
+.mx-ring {
+  position: relative;
+}
+.mx-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: var(--mx-ring-w, 1.5px);
+  border-radius: inherit;
+  background: conic-gradient(from var(--mx-angle), var(--mx-ring-colors));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: mx-angle 6s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+@keyframes mx-angle {
+  to { --mx-angle: 360deg; }
+}
+
+/* gradient text applied to the inner name spans of TemplateFitTitle */
+.mx-grad-title [data-fit-part],
+.mx-grad-title .taklifim-tpl-fit-title > span.block {
+  background: var(--mx-title-grad);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: mx-title-flow 8s ease-in-out infinite alternate;
+}
+@keyframes mx-title-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.mx-float-y {
+  animation: mx-float-y 6s ease-in-out infinite;
+}
+@keyframes mx-float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.mx-spin-slow {
+  animation: mx-spin 60s linear infinite;
+}
+.mx-spin-mid {
+  animation: mx-spin 24s linear infinite;
+}
+@keyframes mx-spin {
+  to { transform: rotate(360deg); }
+}
+.mx-pulse {
+  animation: mx-pulse 4s ease-in-out infinite;
+}
+@keyframes mx-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.mx-twinkle {
+  animation: mx-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes mx-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.mx-rise-in {
+  animation: mx-rise-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes mx-rise-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* seamless horizontal loop for 2-period SVG waves / marquee tracks */
+.mx-loop-x {
+  animation: mx-loop-x 22s linear infinite;
+}
+@keyframes mx-loop-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.mx-loop-x-rev {
+  animation: mx-loop-x-rev 28s linear infinite;
+}
+@keyframes mx-loop-x-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.mx-wave-strip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.mx-wave-strip > svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+}
+
+/* falling / rising particles (distance via --mx-d) */
+.mx-fall {
+  animation: mx-fall var(--mx-dur, 9s) linear infinite;
+  animation-delay: var(--mx-delay, 0s);
+}
+@keyframes mx-fall {
+  0% { opacity: 0; transform: translate3d(0, -20px, 0) rotate(0deg); }
+  12% { opacity: 1; }
+  50% { transform: translate3d(var(--mx-sway, 30px), calc(var(--mx-d, 520px) * 0.5), 0) rotate(180deg); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0, var(--mx-d, 520px), 0) rotate(360deg); }
+}
+.mx-rise {
+  animation: mx-rise var(--mx-dur, 10s) ease-in infinite;
+  animation-delay: var(--mx-delay, 0s);
+}
+@keyframes mx-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  15% { opacity: var(--mx-o, 0.9); }
+  60% { transform: translate3d(var(--mx-sway, 14px), calc(var(--mx-d, 420px) * -0.6), 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, calc(var(--mx-d, 420px) * -1), 0) scale(1.1); }
+}
+
+/* marquee text (Marble Atelier) */
+.mx-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mx-marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: mx-loop-x 26s linear infinite;
+}
+.mx-marquee-track.is-rev {
+  animation-name: mx-loop-x-rev;
+}
+
+/* ============================================================== 21 AURORA */
+.mx-aur-band {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(34px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.mx-aur-b1 {
+  top: -40px;
+  background: linear-gradient(90deg, transparent 5%, #2EF2C1 32%, #4FA8FF 58%, transparent 92%);
+  animation: mx-aur-a 16s ease-in-out infinite alternate;
+}
+.mx-aur-b2 {
+  top: 22%;
+  background: linear-gradient(90deg, transparent 8%, #8B5CFF 35%, #2EF2C1 62%, transparent 90%);
+  animation: mx-aur-b 21s ease-in-out infinite alternate;
+  opacity: 0.42;
+}
+.mx-aur-b3 {
+  top: 52%;
+  height: 240px;
+  background: linear-gradient(90deg, transparent 10%, #FF6FD8 40%, #7B61FF 66%, transparent 92%);
+  animation: mx-aur-a 26s ease-in-out infinite alternate-reverse;
+  opacity: 0.3;
+}
+.mx-aur-b4 {
+  top: 80%;
+  height: 220px;
+  background: linear-gradient(90deg, transparent 10%, #2EF2C1 38%, #4FA8FF 70%, transparent 95%);
+  animation: mx-aur-b 24s ease-in-out infinite alternate;
+  opacity: 0.28;
+}
+@keyframes mx-aur-a {
+  0% { transform: translateX(-8%) skewY(-6deg) scaleY(0.85); }
+  100% { transform: translateX(8%) skewY(5deg) scaleY(1.15); }
+}
+@keyframes mx-aur-b {
+  0% { transform: translateX(10%) skewY(7deg) scaleY(1.1); }
+  100% { transform: translateX(-9%) skewY(-4deg) scaleY(0.8); }
+}
+.mx-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: transparent;
+}
+.mx-aur-hero {
+  border-radius: 2rem;
+  --mx-ring-colors: #2EF2C1, #4FA8FF, #8B5CFF, #FF6FD8, #2EF2C1;
+  --mx-ring-w: 1.6px;
+}
+.mx-aur-photo {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 0 46px rgba(46, 242, 193, 0.35);
+}
+.mx-aur-title {
+  --mx-title-grad: linear-gradient(90deg, #FFFFFF, #B9FFF0, #C9B8FF, #FFFFFF, #B9FFF0);
+}
+.mx-aur-title h1 {
+  filter: drop-shadow(0 0 18px rgba(79, 168, 255, 0.45));
+}
+
+/* ============================================================== 22 LIQUID PEARL */
+.mx-pearl-blob {
+  position: absolute;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95) 0 7%, transparent 26%),
+    radial-gradient(circle at 70% 75%, #D7F5EA 0%, transparent 55%),
+    linear-gradient(140deg, #FBE3F3 0%, #DCD3FF 45%, #CBEAFF 75%, #E4FFF4 100%);
+  box-shadow: inset -14px -18px 40px rgba(170, 140, 220, 0.28), inset 10px 12px 30px rgba(255, 255, 255, 0.7);
+  opacity: 0.8;
+  animation: mx-morph 14s ease-in-out infinite;
+  will-change: border-radius, transform;
+}
+@keyframes mx-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; transform: rotate(0deg) translateY(0); }
+  33% { border-radius: 63% 37% 41% 59% / 58% 62% 38% 42%; transform: rotate(40deg) translateY(-14px); }
+  66% { border-radius: 36% 64% 55% 45% / 38% 56% 44% 62%; transform: rotate(-25deg) translateY(10px); }
+}
+.mx-pearl-photo {
+  animation: mx-morph-soft 12s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 18px 50px -12px rgba(150, 110, 200, 0.45);
+}
+@keyframes mx-morph-soft {
+  0%, 100% { border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%; }
+  50% { border-radius: 54% 46% 46% 54% / 46% 54% 48% 52%; }
+}
+.mx-pearl-title {
+  --mx-title-grad: linear-gradient(90deg, #5B4A8A, #B0659B, #4F8FB5, #5B4A8A);
+}
+.mx-pearl-bar {
+  background: linear-gradient(90deg, #FDEBF6, #E8E2FF, #DFF3FF, #E9FFF6, #FDEBF6);
+  background-size: 300% 100%;
+  animation: mx-title-flow 6s ease-in-out infinite alternate;
+}
+
+/* ============================================================== 23 GOLDEN HOUR SILK */
+.mx-sun {
+  position: absolute;
+  top: -140px;
+  right: -22%;
+  width: 95%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 150, 0.85) 0%, rgba(255, 190, 140, 0.35) 35%, transparent 68%);
+  animation: mx-pulse 7s ease-in-out infinite;
+}
+.mx-rays {
+  position: absolute;
+  top: -320px;
+  right: -45%;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 220, 170, 0.22) 0deg 4deg, transparent 4deg 14deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 62%);
+  mask: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: mx-spin 90s linear infinite;
+}
+.mx-silk-arch {
+  border-radius: 999px 999px 2rem 2rem;
+  --mx-ring-colors: #E8B66C, #F7D9A8, #D98E5F, #F7D9A8, #E8B66C;
+  --mx-ring-w: 2px;
+}
+.mx-silk-photo {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+}
+.mx-silk-title {
+  --mx-title-grad: linear-gradient(90deg, #8A4B25, #C9873F, #E0A86A, #8A4B25);
+}
+
+/* ============================================================== 24 NEON LOVE */
+.mx-neon-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 420px;
+  perspective: 320px;
+  perspective-origin: 50% 0%;
+  overflow: hidden;
+}
+.mx-neon-grid {
+  position: absolute;
+  inset: -100% 0 0 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(62deg);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to bottom, transparent 0%, #000 55%);
+  mask: linear-gradient(to bottom, transparent 0%, #000 55%);
+}
+.mx-neon-grid-move {
+  position: absolute;
+  inset: -48px 0 0 0;
+  background-image:
+    linear-gradient(rgba(255, 79, 163, 0.55) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(61, 242, 255, 0.4) 1.5px, transparent 1.5px);
+  background-size: 48px 48px;
+  animation: mx-neon-scroll 1.6s linear infinite;
+}
+@keyframes mx-neon-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(48px); }
+}
+.mx-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+}
+.mx-neon-glow {
+  position: absolute;
+  width: 110%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.mx-neon-heart path {
+  fill: none;
+  stroke: #FF4FA3;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mx-neon-heart {
+  filter: drop-shadow(0 0 6px #FF4FA3) drop-shadow(0 0 18px #FF2E8C);
+  animation: mx-flicker 6s linear infinite;
+}
+@keyframes mx-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.35; }
+}
+.mx-neon-text {
+  color: #FFEAF6;
+  text-shadow: 0 0 6px #FF4FA3, 0 0 18px #FF2E8C, 0 0 38px rgba(255, 46, 140, 0.6);
+}
+.mx-neon-text-c {
+  color: #E8FEFF;
+  text-shadow: 0 0 6px #3DF2FF, 0 0 18px rgba(61, 242, 255, 0.7);
+}
+.mx-neon-card {
+  border-radius: 1.75rem;
+  background: rgba(10, 4, 20, 0.72);
+  border: 1.5px solid rgba(255, 79, 163, 0.7);
+  box-shadow: 0 0 18px rgba(255, 79, 163, 0.45), inset 0 0 22px rgba(255, 79, 163, 0.18);
+  animation: mx-neon-border 4s ease-in-out infinite;
+}
+@keyframes mx-neon-border {
+  0%, 100% { border-color: rgba(255, 79, 163, 0.75); }
+  50% { border-color: rgba(61, 242, 255, 0.75); }
+}
+.mx-neon-photo {
+  border-radius: 1.25rem;
+  border: 2px solid #3DF2FF;
+  box-shadow: 0 0 14px rgba(61, 242, 255, 0.7), inset 0 0 14px rgba(61, 242, 255, 0.35);
+}
+
+/* ============================================================== 25 SAKURA */
+.mx-branch path.mx-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: mx-draw 2.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes mx-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.mx-blossom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mx-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both, mx-sway 7s ease-in-out infinite alternate;
+}
+@keyframes mx-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes mx-sway {
+  from { rotate: -6deg; }
+  to { rotate: 8deg; }
+}
+.mx-petal {
+  position: absolute;
+  width: 12px;
+  height: 9px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #FFD6E2, #F59AB5);
+  box-shadow: 0 1px 2px rgba(200, 80, 120, 0.25);
+}
+.mx-hanko {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2.5px solid #C8304A;
+  color: #C8304A;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  animation: mx-stamp 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) 0.6s both;
+}
+@keyframes mx-stamp {
+  from { opacity: 0; transform: scale(1.8) rotate(-28deg); }
+  to { opacity: 0.92; transform: scale(1) rotate(-8deg); }
+}
+.mx-washi {
+  border-radius: 6px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
+    repeating-linear-gradient(45deg, rgba(232, 150, 170, 0.12) 0 2px, transparent 2px 9px);
+  border: 1px solid rgba(200, 48, 74, 0.18);
+  box-shadow: 0 22px 50px -26px rgba(160, 60, 90, 0.4);
+}
+
+/* ============================================================== 26 LUNAR ECLIPSE */
+.mx-shoot {
+  position: absolute;
+  width: 140px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), transparent);
+  border-radius: 2px;
+  transform: rotate(-24deg);
+  animation: mx-shoot 9s ease-in infinite;
+  opacity: 0;
+}
+@keyframes mx-shoot {
+  0%, 82% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+  84% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-340px, 150px) rotate(-24deg); }
+}
+.mx-moon {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.5) 0 6%, transparent 18%),
+    radial-gradient(circle at 62% 58%, rgba(120, 130, 160, 0.35) 0 9%, transparent 12%),
+    radial-gradient(circle at 38% 66%, rgba(120, 130, 160, 0.3) 0 6%, transparent 9%),
+    radial-gradient(circle at 70% 30%, rgba(120, 130, 160, 0.28) 0 5%, transparent 8%),
+    radial-gradient(circle at 40% 40%, #F4F6FF, #C3CAE6 70%, #9AA3C7);
+}
+.mx-moon-shadow {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 50%, #05060F 55%, rgba(5, 6, 15, 0.85) 68%, transparent 74%);
+  animation: mx-eclipse 16s ease-in-out infinite;
+}
+@keyframes mx-eclipse {
+  0% { transform: translateX(-112%); }
+  45%, 55% { transform: translateX(0); }
+  100% { transform: translateX(112%); }
+}
+.mx-corona {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 54%, rgba(200, 214, 255, 0.55) 60%, rgba(140, 160, 255, 0.18) 70%, transparent 76%);
+  animation: mx-corona 16s ease-in-out infinite;
+}
+@keyframes mx-corona {
+  0%, 30%, 70%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.mx-lunar-title {
+  --mx-title-grad: linear-gradient(90deg, #E7ECFF, #FFFFFF, #AEB9E8, #E7ECFF);
+}
+.mx-lunar-card {
+  border-radius: 2rem;
+  --mx-ring-colors: rgba(200, 214, 255, 0.05), rgba(200, 214, 255, 0.9), rgba(140, 160, 255, 0.1), rgba(200, 214, 255, 0.05);
+}
+.mx-lunar-photo {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 2px rgba(200, 214, 255, 0.6), 0 0 40px rgba(150, 170, 255, 0.35);
+}
+
+/* ============================================================== 27 EMERALD PALACE */
+.mx-lantern {
+  position: absolute;
+  top: 0;
+  transform-origin: 50% 0;
+  animation: mx-swing 5.5s ease-in-out infinite alternate;
+}
+@keyframes mx-swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+.mx-lantern-glow {
+  animation: mx-pulse 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mx-palace-arch {
+  border-radius: 50% 50% 1.5rem 1.5rem / 30% 30% 1.5rem 1.5rem;
+  background: linear-gradient(180deg, rgba(6, 46, 36, 0.92), rgba(3, 30, 24, 0.95));
+  border: 1.5px solid rgba(230, 196, 110, 0.75);
+  box-shadow: 0 0 0 6px rgba(230, 196, 110, 0.08), 0 0 50px rgba(230, 196, 110, 0.18), inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+.mx-palace-photo {
+  border-radius: 50% 50% 1rem 1rem / 34% 34% 1rem 1rem;
+  border: 1.5px solid rgba(230, 196, 110, 0.7);
+}
+.mx-palace-title {
+  --mx-title-grad: linear-gradient(90deg, #C99A3B, #F7E3A3, #E6C46E, #C99A3B);
+}
+
+/* ============================================================== 28 ROSE LIQUID GLASS */
+.mx-orb {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 6%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 50% 50%, #FF9DBB 0%, #F0668F 48%, #B8325F 100%);
+  box-shadow: inset -12px -16px 30px rgba(120, 20, 60, 0.35), 0 30px 60px -20px rgba(200, 60, 110, 0.45);
+  animation: mx-orb 12s ease-in-out infinite alternate;
+}
+@keyframes mx-orb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -26px) scale(1.06); }
+  100% { transform: translate(-14px, 16px) scale(0.95); }
+}
+.mx-glass-stack {
+  position: relative;
+}
+.mx-glass-panel {
+  position: absolute;
+  inset: 4% 3%;
+  border-radius: 2rem;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.55), rgba(255, 220, 232, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 40px -24px rgba(180, 60, 100, 0.35);
+}
+.mx-glass-panel.p1 {
+  transform: rotate(-5deg) translate(-8px, 10px);
+  animation: mx-panel-a 9s ease-in-out infinite alternate;
+}
+.mx-glass-panel.p2 {
+  transform: rotate(4deg) translate(8px, 6px);
+  animation: mx-panel-b 11s ease-in-out infinite alternate;
+}
+@keyframes mx-panel-a {
+  from { transform: rotate(-5deg) translate(-8px, 10px); }
+  to { transform: rotate(-2deg) translate(-4px, 4px); }
+}
+@keyframes mx-panel-b {
+  from { transform: rotate(4deg) translate(8px, 6px); }
+  to { transform: rotate(7deg) translate(12px, 12px); }
+}
+.mx-rose-card {
+  border-radius: 2rem;
+}
+.mx-rose-title {
+  --mx-title-grad: linear-gradient(90deg, #8E1F48, #D9507F, #B8325F, #8E1F48);
+}
+
+/* ============================================================== 29 OCEAN */
+.mx-caustic {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 62%);
+  animation: mx-drift 18s ease-in-out infinite alternate;
+}
+@keyframes mx-drift {
+  from { transform: translate(-10%, 0) scale(1); }
+  to { transform: translate(12%, 8%) scale(1.15); }
+}
+.mx-bubble {
+  position: absolute;
+  width: var(--mx-s, 10px);
+  height: var(--mx-s, 10px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0 18%, rgba(160, 220, 235, 0.25) 40%, transparent 70%);
+}
+.mx-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(46, 150, 170, 0.45);
+  animation: mx-ripple 4.5s ease-out infinite;
+}
+@keyframes mx-ripple {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+.mx-ocean-card {
+  border-radius: 0 0 2rem 2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(240, 250, 252, 0.9));
+  box-shadow: 0 26px 50px -26px rgba(20, 90, 110, 0.4);
+}
+.mx-ocean-title {
+  --mx-title-grad: linear-gradient(90deg, #0E4D5C, #1F8FA3, #4CC3CF, #0E4D5C);
+}
+
+/* ============================================================== 30 VELVET CINEMA */
+.mx-curtain {
+  position: absolute;
+  top: 0;
+  height: 900px;
+  width: 15%;
+  -webkit-mask: linear-gradient(to bottom, #000 70%, transparent);
+  mask: linear-gradient(to bottom, #000 70%, transparent);
+  background: repeating-linear-gradient(90deg, #5E0A1A 0 12px, #8E1427 12px 22px, #6B0C1E 22px 30px, #A0192F 30px 36px);
+  box-shadow: inset -18px 0 30px rgba(0, 0, 0, 0.55);
+  transform-origin: 0 50%;
+  animation: mx-curtain 8s ease-in-out infinite alternate;
+}
+.mx-curtain.is-right {
+  right: 0;
+  transform-origin: 100% 50%;
+  box-shadow: inset 18px 0 30px rgba(0, 0, 0, 0.55);
+}
+@keyframes mx-curtain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.9); }
+}
+.mx-spot {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 120%;
+  height: 1100px;
+  margin-left: -60%;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 168deg at 50% 0%, transparent 0deg, rgba(255, 228, 170, 0.22) 12deg, rgba(255, 228, 170, 0.06) 24deg, transparent 26deg);
+  animation: mx-spot 9s ease-in-out infinite alternate;
+}
+@keyframes mx-spot {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+.mx-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: mx-grain 0.9s steps(4) infinite;
+}
+@keyframes mx-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+.mx-marquee-card {
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(40, 6, 14, 0.94), rgba(22, 3, 8, 0.96));
+  border: 2px solid #D9A843;
+  box-shadow: 0 0 0 5px rgba(217, 168, 67, 0.12), 0 30px 70px -20px rgba(0, 0, 0, 0.8);
+}
+.mx-bulb {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #FFE6A6;
+  box-shadow: 0 0 6px #FFD36B, 0 0 12px rgba(255, 190, 80, 0.7);
+  animation: mx-bulb 1.6s steps(1) infinite;
+}
+.mx-bulb.is-odd {
+  animation-delay: -0.8s;
+}
+@keyframes mx-bulb {
+  0% { opacity: 1; }
+  50% { opacity: 0.28; }
+}
+.mx-film {
+  position: relative;
+  padding: 14px 0;
+  background: #0B0204;
+  border-radius: 0.5rem;
+}
+.mx-film::before,
+.mx-film::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, rgba(255, 240, 220, 0.85) 0 8px, transparent 8px 16px);
+  border-radius: 2px;
+}
+.mx-film::before {
+  top: 3.5px;
+}
+.mx-film::after {
+  bottom: 3.5px;
+}
+.mx-ticket {
+  position: relative;
+  background: linear-gradient(90deg, #E9C46A, #F6DFA0, #E9C46A);
+  color: #3A0A12;
+  border-radius: 0.6rem;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.mx-cinema-title {
+  --mx-title-grad: linear-gradient(90deg, #C9952F, #FFE9A8, #E9C46A, #C9952F);
+}
+
+/* ============================================================== 31 LAVENDER MIST */
+.mx-fog {
+  position: absolute;
+  width: 140%;
+  height: 340px;
+  left: -20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85), rgba(240, 230, 255, 0.4) 45%, transparent 70%);
+  animation: mx-fog 20s ease-in-out infinite alternate;
+}
+@keyframes mx-fog {
+  from { transform: translateX(-9%); }
+  to { transform: translateX(9%); }
+}
+.mx-sprig {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mx-sprig 5s ease-in-out infinite alternate;
+}
+@keyframes mx-sprig {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+.mx-lav-card {
+  border-radius: 2.25rem;
+}
+.mx-lav-photo {
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.85), 0 0 50px rgba(160, 120, 220, 0.35);
+}
+.mx-lav-title {
+  --mx-title-grad: linear-gradient(90deg, #4E3A7A, #8E6CC9, #B58BD6, #4E3A7A);
+}
+
+/* ============================================================== 32 CRYSTAL PRISM */
+.mx-beam {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  width: 34px;
+  height: 1500px;
+  margin-left: -17px;
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(255, 120, 170, 0.35), rgba(255, 210, 110, 0.3), rgba(120, 230, 160, 0.3), rgba(110, 180, 255, 0.35), rgba(170, 120, 255, 0.3), transparent);
+  filter: blur(6px);
+  opacity: 0.7;
+}
+.mx-beam.b1 { animation: mx-beam-a 14s ease-in-out infinite alternate; }
+.mx-beam.b2 { animation: mx-beam-b 17s ease-in-out infinite alternate; opacity: 0.5; }
+.mx-beam.b3 { animation: mx-beam-c 20s ease-in-out infinite alternate; opacity: 0.45; }
+@keyframes mx-beam-a { from { transform: rotate(-32deg); } to { transform: rotate(-12deg); } }
+@keyframes mx-beam-b { from { transform: rotate(10deg); } to { transform: rotate(34deg); } }
+@keyframes mx-beam-c { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
+.mx-glint {
+  position: absolute;
+  animation: mx-glint 3.6s ease-in-out infinite;
+}
+@keyframes mx-glint {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+.mx-prism-frame {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  padding: 3px;
+  background: conic-gradient(from var(--mx-angle), #FF8FB8, #FFD37A, #7FE3A6, #6EB8FF, #B585FF, #FF8FB8);
+  animation: mx-angle 5s linear infinite;
+}
+.mx-prism-photo {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+.mx-prism-title {
+  --mx-title-grad: linear-gradient(90deg, #3F4FB8, #8A55D6, #D45C95, #2F8FC9, #3F4FB8);
+}
+
+/* ============================================================== 33 FIREFLY GARDEN */
+.mx-fly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFF4A8;
+  box-shadow: 0 0 6px #FFE45C, 0 0 14px rgba(255, 220, 80, 0.8), 0 0 26px rgba(255, 200, 60, 0.45);
+  animation: var(--mx-path, mx-fly-a) var(--mx-dur, 12s) ease-in-out infinite alternate,
+    mx-blink var(--mx-blink, 2.6s) ease-in-out infinite;
+  animation-delay: var(--mx-delay, 0s), var(--mx-delay, 0s);
+}
+@keyframes mx-fly-a {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(40px, -30px); }
+  66% { transform: translate(-20px, -60px); }
+  100% { transform: translate(30px, -90px); }
+}
+@keyframes mx-fly-b {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, 30px); }
+  100% { transform: translate(-10px, -40px); }
+}
+@keyframes mx-fly-c {
+  0% { transform: translate(0, 0); }
+  40% { transform: translate(30px, 40px); }
+  100% { transform: translate(-40px, 10px); }
+}
+@keyframes mx-blink {
+  0%, 100% { opacity: 0.15; }
+  45%, 60% { opacity: 1; }
+}
+.mx-vine {
+  transform-origin: 50% 0;
+  animation: mx-swing 7s ease-in-out infinite alternate;
+}
+.mx-firefly-card {
+  border-radius: 2rem;
+  background: linear-gradient(180deg, rgba(10, 32, 22, 0.78), rgba(6, 20, 14, 0.85));
+  border: 1px solid rgba(255, 228, 120, 0.25);
+  box-shadow: 0 0 60px -10px rgba(255, 214, 90, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.mx-firefly-photo {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 3px rgba(255, 228, 120, 0.4), 0 0 40px rgba(255, 214, 90, 0.35);
+}
+.mx-firefly-title {
+  --mx-title-grad: linear-gradient(90deg, #FFF6C9, #FFE07A, #FFFBE6, #FFF6C9);
+}
+
+/* ============================================================== 34 MARBLE ATELIER */
+.mx-marble {
+  position: absolute;
+  inset: -10%;
+  animation: mx-marble 40s ease-in-out infinite alternate;
+}
+@keyframes mx-marble {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-3%, 2%) scale(1.06); }
+}
+.mx-flake {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #F3D99A, #B8892E);
+  transform: rotate(45deg);
+  animation: mx-flake 5s ease-in-out infinite;
+}
+@keyframes mx-flake {
+  0%, 100% { opacity: 0.25; transform: rotate(45deg) scale(0.7); }
+  50% { opacity: 1; transform: rotate(135deg) scale(1.1); }
+}
+.mx-atelier-card {
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #1B1B1B;
+  box-shadow: 14px 14px 0 rgba(184, 137, 46, 0.28);
+  overflow: hidden;
+}
+.mx-atelier-photo-wrap {
+  position: relative;
+}
+.mx-atelier-photo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #B8892E;
+  transform: translate(10px, 10px);
+  animation: mx-offset 6s ease-in-out infinite alternate;
+}
+@keyframes mx-offset {
+  from { transform: translate(10px, 10px); }
+  to { transform: translate(-10px, 12px); }
+}
+.mx-atelier-title h1 {
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================== 35 CANDLELIGHT */
+.mx-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 110, 0.55), rgba(255, 150, 60, 0.12) 55%, transparent 70%);
+}
+.mx-ember {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FFC46B;
+  box-shadow: 0 0 6px #FF9A3C;
+}
+.mx-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mx-flame 1.4s ease-in-out infinite alternate;
+}
+.mx-flame.f2 { animation-duration: 1.1s; animation-delay: -0.4s; }
+.mx-flame.f3 { animation-duration: 1.7s; animation-delay: -0.9s; }
+@keyframes mx-flame {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  33% { transform: scale(0.94, 1.08) skewX(2deg); }
+  66% { transform: scale(1.04, 0.95) skewX(-3deg); }
+  100% { transform: scale(0.97, 1.05) skewX(1deg); }
+}
+.mx-candle-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mx-pulse 2.2s ease-in-out infinite;
+}
+.mx-candle-card {
+  border-radius: 2rem;
+  background: linear-gradient(180deg, rgba(40, 20, 8, 0.82), rgba(22, 11, 4, 0.9));
+  border: 1px solid rgba(255, 190, 110, 0.35);
+  box-shadow: 0 0 70px -12px rgba(255, 160, 70, 0.3), inset 0 1px 0 rgba(255, 220, 170, 0.12);
+}
+.mx-candle-photo {
+  border-radius: 1.5rem;
+  box-shadow: 0 0 0 1.5px rgba(255, 196, 110, 0.55), 0 20px 50px -14px rgba(255, 150, 60, 0.45);
+}
+.mx-candle-title {
+  --mx-title-grad: linear-gradient(90deg, #FFD9A0, #FFF1D6, #F2B266, #FFD9A0);
+}
+.mx-candle-title h1 {
+  filter: drop-shadow(0 0 14px rgba(255, 170, 80, 0.45));
+}
+
+/* ---------------------------------------------------------------- accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mx-scope *,
+  .mx-scope *::before,
+  .mx-scope *::after {
+    animation: none !important;
+  }
+  .mx-fall,
+  .mx-rise,
+  .mx-shoot,
+  .mx-glint {
+    display: none;
+  }
+}

@@ -46,6 +46,17 @@ import {
 } from 'firebase/database';
 import { notifyRsvpSaved } from '../pwa/pwa';
 
+/**
+ * A stored template list (database or this browser) may predate newer built-in designs.
+ * Append every built-in template that the stored list does not have yet, so new
+ * templates always show up in the catalog.
+ */
+function withBuiltInTemplates(list: Template[]): Template[] {
+  const known = new Set(list.map((t) => String(t?.slug || '').toLowerCase()).filter(Boolean));
+  const missing = mockTemplates.filter((t) => !known.has(t.slug));
+  return missing.length ? [...list, ...missing] : list;
+}
+
 async function ensureFirebaseAuthReady(): Promise<string | null> {
   if (!isFirebaseConfigured() || !auth) return null;
   try {
@@ -334,7 +345,7 @@ export const api = {
         if (snap.exists()) {
           const val = snap.val();
           const list: Template[] = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
-          if (list.length > 0) return list;
+          if (list.length > 0) return withBuiltInTemplates(list);
         }
       } catch {}
     }
@@ -345,11 +356,11 @@ export const api = {
       if (snap && !snap.empty) {
         const list: Template[] = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() } as Template));
-        return list;
+        return withBuiltInTemplates(list);
       }
     }
 
-    return getStored<Template[]>(STORAGE_KEY_TEMPLATES, mockTemplates);
+    return withBuiltInTemplates(getStored<Template[]>(STORAGE_KEY_TEMPLATES, mockTemplates));
   },
 
   async getTemplateBySlug(slug: string): Promise<Template | null> {

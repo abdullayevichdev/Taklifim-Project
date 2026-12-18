@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Language } from '../../types';
 import { MessageSquareHeart, Send } from 'lucide-react';
+import { readableTextOn } from './readableText';
 
 interface SharedWishesProps {
   wishes?: Array<{ id: string; name: string; message: string; date: string }>;
@@ -138,8 +139,8 @@ export const SharedWishes: React.FC<SharedWishesProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition-all"
-            style={{ backgroundColor: primaryColor }}
+            className="w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition-all"
+            style={{ backgroundColor: primaryColor, color: readableTextOn(primaryColor) }}
           >
             <Send className="w-3.5 h-3.5" />
             <span>{submitting ? '...' : labels.send}</span>
