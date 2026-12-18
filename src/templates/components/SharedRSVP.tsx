@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GuestRSVP, Language } from '../../types';
 import { CheckCircle2, Send } from 'lucide-react';
 import { translations, formatPersonCount } from '../../locales';
+import { readableTextOn } from './readableText';
 
 interface SharedRSVPProps {
   language?: Language;
@@ -200,8 +201,8 @@ export const SharedRSVP: React.FC<SharedRSVPProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 rounded-2xl text-xs font-bold text-white flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-all"
-            style={{ backgroundColor: primaryColor }}
+            className="w-full py-3.5 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition-all"
+            style={{ backgroundColor: primaryColor, color: readableTextOn(primaryColor) }}
           >
             <Send className="w-4 h-4" />
             <span>{submitting ? rsvpT.submitting : rsvpT.submit}</span>

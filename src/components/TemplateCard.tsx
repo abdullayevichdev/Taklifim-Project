@@ -21,7 +21,25 @@ interface OverlayTheme {
   dividerColor: string;
 }
 
-const DARK_CENTER_SLUGS = new Set(['template-19', 'template-20']);
+/**
+ * Templates whose preview image is a real screenshot of the design (names included),
+ * so the typographic sample box is not drawn over them.
+ */
+const SCREENSHOT_PREVIEW_SLUGS = new Set(
+  Array.from({ length: 15 }, (_, i) => `template-${21 + i}`)
+);
+
+const DARK_CENTER_SLUGS = new Set([
+  'template-19',
+  'template-20',
+  'template-21',
+  'template-24',
+  'template-26',
+  'template-27',
+  'template-30',
+  'template-33',
+  'template-35',
+]);
 const SATURATED_ROSE_SLUGS = new Set(['template-12']);
 const BLUSH_CENTER_SLUGS = new Set(['template-6', 'template-7', 'template-8']);
 
@@ -44,6 +62,14 @@ const SAFE_DARK_ACCENTS: Record<string, string> = {
   'template-16': '#994732',
   'template-17': '#984C40',
   'template-18': '#963A56',
+  'template-22': '#6A4FA0',
+  'template-23': '#8A4B25',
+  'template-25': '#A8263D',
+  'template-28': '#A3264F',
+  'template-29': '#1D6576',
+  'template-31': '#5E4396',
+  'template-32': '#3F49B0',
+  'template-34': '#7A5A1C',
 };
 
 function getOverlayTheme(template: Template): OverlayTheme {
@@ -152,7 +178,8 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, priority =
           />
         )}
 
-        {/* Inner Typographic Sample Invitation Overlay */}
+        {/* Inner Typographic Sample Invitation Overlay (skipped when the preview is a real screenshot) */}
+        {!(SCREENSHOT_PREVIEW_SLUGS.has(template.slug) && !hasError) && (
         <div
           aria-hidden="true"
           className={`absolute inset-x-[15%] inset-y-[18%] flex items-center justify-center pointer-events-none select-none z-[3] ${m('max-sm:inset-x-[12%]')}`}
@@ -198,6 +225,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({ template, priority =
             </p>
           </div>
         </div>
+        )}
 
         {/* Top-Left Badges (Popular & New side-by-side cleanly) */}
         {(template.isPopular || template.isNew) && (

@@ -29,7 +29,8 @@ export const TemplatesPage: React.FC = () => {
   const [category, setCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'popular' | 'newest' | 'price_asc' | 'price_desc'>('popular');
-  const [maxPrice, setMaxPrice] = useState<number>(70000);
+  // null = no price limit (the slider sits at the most expensive template)
+  const [maxPriceChoice, setMaxPriceChoice] = useState<number | null>(null);
   const [showFiltersMobile, setShowFiltersMobile] = useState<boolean>(false);
 
   useEffect(() => {
@@ -58,21 +59,31 @@ export const TemplatesPage: React.FC = () => {
     [t]
   );
 
+  const PRICE_STEP = 5000;
+  const PRICE_FLOOR = 50000;
+  const priceCeiling = useMemo(() => {
+    const top = templates.reduce((m, tpl) => (tpl.hidden ? m : Math.max(m, Number(tpl.price) || 0)), 0);
+    return Math.max(PRICE_FLOOR + PRICE_STEP, Math.ceil(top / PRICE_STEP) * PRICE_STEP);
+  }, [templates]);
+  const maxPrice = maxPriceChoice === null ? priceCeiling : Math.min(maxPriceChoice, priceCeiling);
+  const priceLimited = maxPrice < priceCeiling;
+  const setMaxPrice = (value: number) => setMaxPriceChoice(value >= priceCeiling ? null : value);
+
   const filteredTemplates = useMemo(() => {
     return filterTemplates(templates.filter((tpl) => !tpl.hidden), {
       category,
       query: searchQuery,
       sortBy,
-      maxPrice,
+      maxPrice: priceLimited ? maxPrice : undefined,
     });
-  }, [templates, category, searchQuery, sortBy, maxPrice]);
+  }, [templates, category, searchQuery, sortBy, maxPrice, priceLimited]);
 
-  const hasActiveFilters = category !== 'all' || Boolean(searchQuery) || maxPrice < 70000;
+  const hasActiveFilters = category !== 'all' || Boolean(searchQuery) || priceLimited;
 
   const resetAllFilters = () => {
     setCategory('all');
     setSearchQuery('');
-    setMaxPrice(70000);
+    setMaxPriceChoice(null);
   };
 
   return (
@@ -142,7 +153,7 @@ export const TemplatesPage: React.FC = () => {
                 aria-expanded={showFiltersMobile}
                 onClick={() => setShowFiltersMobile(!showFiltersMobile)}
                 className={`md:hidden flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                  showFiltersMobile || maxPrice < 70000
+                  showFiltersMobile || priceLimited
                     ? 'bg-white text-[#C94F79] shadow-xs border border-white'
                     : 'glass-surface text-[#1E1418] hover:bg-white/90'
                 }`}
@@ -170,9 +181,9 @@ export const TemplatesPage: React.FC = () => {
             }`}
           >
             <GlassSlider
-              min={50000}
-              max={70000}
-              step={5000}
+              min={PRICE_FLOOR}
+              max={priceCeiling}
+              step={PRICE_STEP}
               value={maxPrice}
               onChange={setMaxPrice}
               label={t.templatesPage.maxPriceLabel}

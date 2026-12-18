@@ -3,6 +3,7 @@ import { InvitationData, Language, GuestRSVP } from '../types';
 import { mockTemplates } from '../data/mockTemplates';
 import { Template3DScene } from './three-d/Template3D';
 import { TemplateRenderProps } from './types';
+import { isDarkTemplateSlug } from './darkTemplates';
 import { resolveTemplate } from '../utils/templateResolver';
 import { reportTemplateResolutionError } from '../utils/templateAlert';
 import { TemplateResolutionError } from '../components/TemplateResolutionError';
@@ -30,6 +31,21 @@ import { Template17_IvoryBlossom } from './designs/Template17_IvoryBlossom';
 import { Template18_RoyalRuby } from './designs/Template18_RoyalRuby';
 import { Template19_ModernNoir } from './designs/Template19_ModernNoir';
 import { Template20_SweetButterfly } from './designs/Template20_SweetButterfly';
+import { Template21_AuroraVeil } from './designs/Template21_AuroraVeil';
+import { Template22_LiquidPearl } from './designs/Template22_LiquidPearl';
+import { Template23_GoldenHourSilk } from './designs/Template23_GoldenHourSilk';
+import { Template24_NeonLove } from './designs/Template24_NeonLove';
+import { Template25_SakuraBreeze } from './designs/Template25_SakuraBreeze';
+import { Template26_LunarEclipse } from './designs/Template26_LunarEclipse';
+import { Template27_EmeraldPalace } from './designs/Template27_EmeraldPalace';
+import { Template28_RoseLiquidGlass } from './designs/Template28_RoseLiquidGlass';
+import { Template29_OceanWhisper } from './designs/Template29_OceanWhisper';
+import { Template30_VelvetCinema } from './designs/Template30_VelvetCinema';
+import { Template31_LavenderMist } from './designs/Template31_LavenderMist';
+import { Template32_CrystalPrism } from './designs/Template32_CrystalPrism';
+import { Template33_FireflyGarden } from './designs/Template33_FireflyGarden';
+import { Template34_MarbleAtelier } from './designs/Template34_MarbleAtelier';
+import { Template35_Candlelight } from './designs/Template35_Candlelight';
 
 export interface TemplateRendererProps {
   invitation: InvitationData;
@@ -63,6 +79,21 @@ const TEMPLATE_COMPONENTS: Record<string, React.FC<TemplateRenderProps>> = {
   'template-18': Template18_RoyalRuby,
   'template-19': Template19_ModernNoir,
   'template-20': Template20_SweetButterfly,
+  'template-21': Template21_AuroraVeil,
+  'template-22': Template22_LiquidPearl,
+  'template-23': Template23_GoldenHourSilk,
+  'template-24': Template24_NeonLove,
+  'template-25': Template25_SakuraBreeze,
+  'template-26': Template26_LunarEclipse,
+  'template-27': Template27_EmeraldPalace,
+  'template-28': Template28_RoseLiquidGlass,
+  'template-29': Template29_OceanWhisper,
+  'template-30': Template30_VelvetCinema,
+  'template-31': Template31_LavenderMist,
+  'template-32': Template32_CrystalPrism,
+  'template-33': Template33_FireflyGarden,
+  'template-34': Template34_MarbleAtelier,
+  'template-35': Template35_Candlelight,
 };
 
 export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
@@ -112,12 +143,7 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   const templateDef = resolved.template;
 
   // 3. Colors and Typography
-  const isDarkTheme =
-    templateDef.slug === 'template-19' ||
-    templateDef.slug === 'template-10' ||
-    templateDef.slug === 'template-18' ||
-    templateDef.slug === 'template-3' ||
-    templateDef.slug === 'template-5';
+  const isDarkTheme = isDarkTemplateSlug(templateDef.slug);
 
   const primaryColor = invitation.customColors?.primary || templateDef.colorStyle.primary;
   const secondaryColor = invitation.customColors?.secondary || templateDef.colorStyle.secondary;

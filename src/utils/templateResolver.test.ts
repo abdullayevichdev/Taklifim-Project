@@ -37,9 +37,9 @@ test('toTemplateId converts canonical slugs to tpl-N', () => {
   assert.equal(toTemplateId('template-20'), 'tpl-20');
 });
 
-test('resolveTemplate resolves all 20 canonical templates by templateSlug or templateId and NEVER falls back to mockTemplates[0]', () => {
-  assert.equal(CANONICAL_TEMPLATE_CATALOG.length, 20);
-  assert.equal(mockTemplates.length, 20);
+test('resolveTemplate resolves all 35 canonical templates by templateSlug or templateId and NEVER falls back to mockTemplates[0]', () => {
+  assert.equal(CANONICAL_TEMPLATE_CATALOG.length, 35);
+  assert.equal(mockTemplates.length, 35);
 
   for (const tpl of mockTemplates) {
     const bySlug = resolveTemplate({ templateSlug: tpl.slug }, mockTemplates);
@@ -79,7 +79,7 @@ test('resolveTemplate resolves all 20 canonical templates by templateSlug or tem
     null
   );
 
-  // Custom non-1..20 templates in catalog still resolve cleanly by exact slug/id
+  // Custom non-1..35 templates in catalog still resolve cleanly by exact slug/id
   const customCatalog = [
     ...mockTemplates,
     { id: 'tpl-custom-1', slug: 'custom-uz-gold', name: 'Custom Gold' },

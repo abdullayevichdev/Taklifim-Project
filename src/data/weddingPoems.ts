@@ -1219,8 +1219,28 @@ export const WEDDING_POEMS: Record<string, WeddingPoem> = {
   },
 };
 
+/** Motion Collection templates reuse the poem whose mood matches their design. */
+const POEM_ALIASES: Record<string, string> = {
+  'template-21': 'template-15', // Aurora Veil → A Celestial Dream
+  'template-22': 'template-11', // Liquid Pearl → A Pearl of a Word
+  'template-23': 'template-16', // Golden Hour Silk → A Sunlit Threshold
+  'template-24': 'template-19', // Neon Love → Night and Light
+  'template-25': 'template-17', // Sakura Breeze → The Ivory Blossom
+  'template-26': 'template-10', // Lunar Eclipse → Midnight Sapphire
+  'template-27': 'template-3', // Emerald Palace → An Eastern Night
+  'template-28': 'template-13', // Rose Liquid Glass → Rose and Gold
+  'template-29': 'template-9', // Ocean Whisper → Crystal Hearts
+  'template-30': 'template-18', // Velvet Cinema → The Ruby Heart
+  'template-31': 'template-6', // Lavender Mist → Pastel Dreams
+  'template-32': 'template-4', // Crystal Prism → Golden Symphony
+  'template-33': 'template-14', // Firefly Garden → The Spring Garden
+  'template-34': 'template-2', // Marble Atelier → White Serenade
+  'template-35': 'template-7', // Candlelight → A Tender Feeling
+};
+
 export function getWeddingPoem(templateSlug: string | undefined, language: Language): PoemText | null {
-  const slug = String(templateSlug || '').toLowerCase();
+  const raw = String(templateSlug || '').toLowerCase();
+  const slug = POEM_ALIASES[raw] || raw;
   const poem = WEDDING_POEMS[slug];
   if (!poem) return null;
   return poem[language] || poem.uz;

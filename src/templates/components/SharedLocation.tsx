@@ -1,6 +1,7 @@
 import React from 'react';
 import { Language } from '../../types';
 import { MapPin, Calendar, ExternalLink } from 'lucide-react';
+import { readableTextOn } from './readableText';
 
 interface SharedLocationProps {
   venueName: string;
@@ -181,8 +182,8 @@ export const SharedLocation: React.FC<SharedLocationProps> = ({
           href={resolvedMapUrl}
           target="_blank"
           rel="noreferrer"
-          className="flex-1 py-3 px-4 rounded-2xl text-xs font-bold text-white flex items-center justify-center gap-2 text-center shadow-xs hover:opacity-95 transition-opacity"
-          style={{ backgroundColor: primaryColor }}
+          className="flex-1 py-3 px-4 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 text-center shadow-xs hover:opacity-95 transition-opacity"
+          style={{ backgroundColor: primaryColor, color: readableTextOn(primaryColor) }}
         >
           <MapPin className="w-4 h-4 shrink-0" />
           <span>{labels.openMap}</span>
