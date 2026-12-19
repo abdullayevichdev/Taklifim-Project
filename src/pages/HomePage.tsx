@@ -6,6 +6,8 @@ import { api } from '../services/api';
 import { Template } from '../types';
 import { mockFaq, mockStats } from '../data/mockFaq';
 import { HeroPromoVideo } from '../components/HeroPromoVideo';
+import { PhoneVideo } from '../components/PhoneVideo';
+import { IPhone16ProMax } from '../components/IPhone16ProMax';
 import { TemplateCard } from '../components/TemplateCard';
 import { GlassSurface, GlassButton, GlassAccordion } from '../components/glass';
 import { useInViewReveal } from '../hooks/useInViewReveal';
@@ -24,6 +26,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+const SHOWCASE_VIDEOS = [
+  { src: '/video/showcase-1.mp4?v=1', poster: '/video/showcase-1.jpg?v=1' },
+  { src: '/video/showcase-2.mp4?v=1', poster: '/video/showcase-2.jpg?v=1' },
+  { src: '/video/showcase-3.mp4?v=1', poster: '/video/showcase-3.jpg?v=1' },
+];
+
 export const HomePage: React.FC = () => {
   const { navigate } = useRouter();
   const { t, language } = useLanguage();
@@ -41,6 +49,7 @@ export const HomePage: React.FC = () => {
   const howReveal = useInViewReveal();
   const benefitsReveal = useInViewReveal();
   const statsReveal = useInViewReveal();
+  const showcaseReveal = useInViewReveal();
   const pricingReveal = useInViewReveal();
   const faqReveal = useInViewReveal();
   const ctaReveal = useInViewReveal();
@@ -609,6 +618,46 @@ export const HomePage: React.FC = () => {
             * {t.stats.demoNotice}
           </p>
         </GlassSurface>
+      </section>
+
+      {/* 6.75 VIDEO SHOWCASE — promo videos in iPhone 16 Pro Max frames */}
+      <section
+        ref={showcaseReveal.ref}
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg-reveal-group ${
+          showcaseReveal.isVisible ? 'is-visible' : ''
+        }`}
+      >
+        <div
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 lg-reveal-item"
+          style={{ '--lg-stagger': 0 } as React.CSSProperties}
+        >
+          <span className="font-script text-2xl text-[#C94F79] block">{t.showcase.script}</span>
+          <h2 className="font-playfair text-3xl sm:text-5xl font-extrabold text-[#1E1418] mt-1">
+            {t.showcase.title}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#4A383F] mt-2">{t.showcase.subtitle}</p>
+        </div>
+
+        {/* Phones: one swipeable row with snap; tablets/desktop: three side by side */}
+        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-3 gap-6 lg:gap-10 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-6 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-items-center">
+          {SHOWCASE_VIDEOS.map((video, idx) => (
+            <div
+              key={video.src}
+              className="lg-reveal-item snap-center shrink-0 first:ml-[calc(50%-min(36vw,140px))] last:mr-[calc(50%-min(36vw,140px))] md:first:ml-0 md:last:mr-0"
+              style={{ '--lg-stagger': idx + 1 } as React.CSSProperties}
+            >
+              <IPhone16ProMax className="w-[min(72vw,280px)] md:w-[250px] lg:w-[300px]">
+                <PhoneVideo
+                  src={video.src}
+                  poster={video.poster}
+                  soundOnLabel={t.hero.promoSoundOn}
+                  soundOffLabel={t.hero.promoSoundOff}
+                  playLabel={t.hero.promoPlay}
+                />
+              </IPhone16ProMax>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* 6.8 PRICING PREVIEW */}

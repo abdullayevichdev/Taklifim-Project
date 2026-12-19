@@ -237,6 +237,13 @@ export const en: typeof uz = {
     demoNotice: 'These figures reflect overall platform activity metrics.',
   },
 
+  // Video showcase (home page)
+  showcase: {
+    script: 'Live preview',
+    title: 'Invitations in motion',
+    subtitle: 'See how TASHRIFIM invitations open on your guests’ phones.',
+  },
+
   pricing: {
     script: 'Clear & Transparent',
     badge: 'Transparent pricing',

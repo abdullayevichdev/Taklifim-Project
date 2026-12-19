@@ -245,6 +245,13 @@ export const uz = {
     demoNotice: 'Ushbu ko‘rsatkichlar platformaning umumiy statistikasidir.',
   },
 
+  // Video showcase (home page)
+  showcase: {
+    script: 'Jonli namoyish',
+    title: 'Taklifnomalar harakatda',
+    subtitle: 'TASHRIFIM taklifnomalari mehmonlaringiz telefonida qanday ochilishini ko‘ring.',
+  },
+
   // Tariflar va narxlar
   pricing: {
     script: 'Shaffof va Qulay',
