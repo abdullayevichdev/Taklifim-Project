@@ -56,6 +56,9 @@ export const uz = {
     openEnvelopeBtn: 'Taklifnomani ochish',
     viewFullSiteBtn: 'Saytni To‘liq Ko‘rish',
     sealHint: 'Taklifnomani ochish uchun muhr ustiga bosing',
+    promoSoundOn: 'Ovozni yoqish',
+    promoSoundOff: 'Ovozni o‘chirish',
+    promoPlay: 'Videoni ko‘rish',
     rsvpCard: {
       title: 'RSVP TASDIQ',
       sync: 'Real-time sinxronizatsiya',
